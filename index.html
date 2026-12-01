@@ -5,12 +5,21 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Movie App</title>
-<script>
-  try {
-    var t = JSON.parse(localStorage.getItem("theme-storage"))?.state?.theme;
-    if (t === "dark") document.documentElement.classList.add("dark");
-  } catch (e) {}
-</script>
+    <script>
+  (function () {
+    try {
+      var stored = JSON.parse(localStorage.getItem("theme-storage"));
+      var theme = stored && stored.state && stored.state.theme;
+      if (!theme) {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (e) {}
+  })();
+    </script>
+
   </head>
   <body>
     <div id="root"></div>
