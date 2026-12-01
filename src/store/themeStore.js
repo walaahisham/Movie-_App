@@ -9,25 +9,14 @@ export const useThemeStore = create(
       theme: getInitialTheme(),
 
       toggleTheme: () =>
-        set((state) => {
-          const newTheme = state.theme === "light" ? "dark" : "light";
-          applyTheme(newTheme);
-          return { theme: newTheme };
-        }),
+        set((state) => ({
+          theme: state.theme === "light" ? "dark" : "light",
+        })),
 
-      setTheme: (theme) => {
-        applyTheme(theme);
-        set({ theme });
-      },
+      setTheme: (theme) => set({ theme }),
     }),
-
-    {
-      name: "theme-storage",
-      onRehydrateStorage: () => (state) => {
-        if (state) {
-          applyTheme(state.theme);
-        }
-      },
-    },
+    { name: "theme-storage" },
   ),
-);
+  ); 
+applyTheme(useThemeStore.getState().theme);
+useThemeStore.subscribe((state) => applyTheme(state.theme));
